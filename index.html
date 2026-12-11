@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="Uzm. Dt. Hüseyin İnan · Ortodonti">
 <meta property="og:title" content="Uzm. Dt. Hüseyin İnan · Ortodonti · Bursa">
 <meta property="og:description" content="Bursa Nilüfer'de ortodonti: şeffaf plak, sabit ortodontik tedavi ve fonksiyonel çene ortopedisi. Randevu: 0224 249 56 16">
-<meta property="og:image" content="https://s3-eu-west-1.amazonaws.com/doktortakvimi.com/doctor/5fb86a/5fb86af4c832572c4740b778ca4d1f96_large.jpg">
+<meta property="og:image" content="https://s3-eu-west-1.amazonaws.com/doktortakvimi.com/doctor/ca1055/ca1055d2528d9165993653efa5fadd14_large.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/favicon.svg">
@@ -107,6 +107,105 @@ section.blk{padding:150px 6vw;position:relative}
 .sec-head p{max-width:380px;color:var(--ink2);line-height:1.65}
 .reveal{opacity:0;transform:translateY(50px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
+/* scroll progress */
+#sprog{position:fixed;top:0;left:0;height:3px;width:100%;z-index:200;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--mint),var(--main));box-shadow:0 0 12px rgba(15,163,177,.5);pointer-events:none}
+/* panels expand from inset to full width as they scroll in */
+.morph{will-change:clip-path}
+/* cards flip up into place */
+.card.reveal{transition:opacity 1s,transform 1.3s cubic-bezier(.16,.84,.24,1),border-color .4s}
+.card.reveal:not(.in){transform:perspective(1100px) rotateX(24deg) translateY(90px) scale(.95)}
+.card.tilting .card-img img{transform:scale(1.16) translate(calc((50% - var(--mx,50%)) * .08),calc((50% - var(--my,50%)) * .08));transition:transform .3s ease-out,filter .6s}
+.card::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(126,232,198,.16),transparent 45%);opacity:0;transition:opacity .4s}
+.card:hover::before{opacity:1}
+/* before/after cards rise in */
+.ba-item.reveal:not(.in){transform:translateY(80px) rotate(-2deg) scale(.96)}
+.ba-item.reveal.d1:not(.in){transform:translateY(110px) scale(.96)}
+.ba-item.reveal.d2:not(.in){transform:translateY(80px) rotate(2deg) scale(.96)}
+/* buttons: light sweep + click ripple */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;top:0;bottom:0;left:-75%;width:50%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .8s cubic-bezier(.2,.8,.2,1)}
+.btn:hover::before{left:130%}
+.btn .rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .7s ease-out forwards;pointer-events:none;z-index:-1}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.btn .dot{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(126,232,198,.7)}50%{box-shadow:0 0 0 6px rgba(126,232,198,0)}}
+/* parallax photos */
+.g-item img{transform:translateY(var(--py,0px)) scale(var(--gs,1.14));transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.portrait .portrait-img{transform:translateY(var(--py,0px)) scale(var(--gs,1.12))}
+.portrait:hover .portrait-img{--gs:1.18}
+/* gallery: staggered curtain reveal */
+.g-item.reveal{opacity:1;transform:none;clip-path:inset(100% 0 0 0 round var(--r));transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+.g-item.reveal.d1{transition-delay:.12s}.g-item.reveal.d2{transition-delay:.24s}
+.g-item.reveal.in{clip-path:inset(0 0 0 0 round var(--r))}
+/* FAQ answer slides in */
+.faq-list details p{animation:none}
+.faq-list details[open] p{animation:faqIn .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes faqIn{from{opacity:0;transform:translateY(-10px)}}
+.faq-list summary{transition:color .3s,padding-left .4s cubic-bezier(.2,.8,.2,1)}
+.faq-list summary:hover{color:var(--main-d);padding-left:8px}
+/* timeline items in "Hakkında" slide in from the side */
+.tl.reveal:not(.in){transform:translateX(-50px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* word-by-word heading reveal */
+h2.split.reveal,.f-big.split.reveal{opacity:1;transform:none}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .06em .12em 0;margin:0 -.06em -.12em 0}
+.split .w>i{display:inline-block;font-style:inherit;transform:translateY(110%) rotate(4deg);transform-origin:0 100%;transition:transform 1.1s cubic-bezier(.16,.84,.24,1);transition-delay:calc(var(--k,0)*70ms)}
+.split.in .w>i{transform:none}
+/* staggered chips */
+.chips .chip{opacity:0;transform:translateY(14px) scale(.94)}
+.in .chips .chip,.chips.in .chip{animation:chipIn .55s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i,0)*28ms)}
+@keyframes chipIn{to{opacity:1;transform:none}}
+.chips.collapsed .chip:nth-child(n+11){display:none}
+.more-btn{margin-top:18px;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px dashed var(--main);background:transparent;color:var(--main-d);font:700 13px var(--sans);cursor:pointer;transition:background .3s,color .3s}
+.more-btn:hover{background:var(--main);color:#fff}
+.more-btn svg{width:14px;height:14px;transition:transform .4s}
+.more-btn.open svg{transform:rotate(180deg)}
+.all-serv .more-btn{border-color:var(--mint);color:var(--mint)}
+.all-serv .more-btn:hover{background:var(--mint);color:var(--ink)}
+/* treatment journey */
+.journey{background:linear-gradient(180deg,var(--bg) 0%,#fff 100%);overflow:hidden}
+.journey .track{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding-top:56px}
+.journey .line{position:absolute;left:0;right:0;top:20px;height:2px;background:var(--line);border-radius:2px}
+.journey .line b{position:absolute;inset:0;width:calc(var(--jp,0)*100%);background:linear-gradient(90deg,var(--mint),var(--main));border-radius:2px;box-shadow:0 0 18px rgba(15,163,177,.45)}
+.jstep{position:relative}
+.jstep .dot{position:absolute;top:-48px;left:0;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font:800 12px var(--sans);color:var(--ink2);transition:all .5s cubic-bezier(.2,.8,.2,1)}
+.jstep.on .dot{background:var(--main);border-color:var(--main);color:#fff;transform:scale(1.15);box-shadow:0 0 0 8px rgba(15,163,177,.12)}
+.jstep .jc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s,border-color .6s;transform:translateY(24px);opacity:.45}
+.jstep.on .jc{transform:none;opacity:1;box-shadow:0 30px 60px -30px rgba(14,27,44,.25);border-color:rgba(15,163,177,.35)}
+.jstep svg{width:44px;height:44px;color:var(--main);margin-bottom:20px}
+.jstep h3{font-size:21px;letter-spacing:-.02em;margin-bottom:10px}
+.jstep p{color:var(--ink2);line-height:1.6;font-size:15px}
+.jstep small{display:inline-block;margin-top:18px;padding:6px 12px;border-radius:999px;background:var(--bg2);color:var(--main-d);font-weight:700;font-size:12px}
+@media(max-width:900px){
+  .journey .track{grid-template-columns:1fr;gap:22px;padding:0 0 0 52px}
+  .journey .line{left:14px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .journey .line b{width:100%;height:calc(var(--jp,0)*100%)}
+  .jstep .dot{top:24px;left:-52px}
+}
+/* gallery lightbox */
+.g-item{cursor:zoom-in;position:relative}
+.g-item::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(14,27,44,.45));opacity:0;transition:opacity .5s}
+.g-item:hover::after{opacity:1}
+.lb{position:fixed;inset:0;z-index:1000;background:rgba(8,14,22,.92);backdrop-filter:blur(8px);display:grid;place-items:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s,visibility 0s .4s}
+.lb.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .4s}
+.lb img{max-width:88vw;max-height:84vh;border-radius:18px;box-shadow:0 40px 120px rgba(0,0,0,.5);transform:scale(.92);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.lb.open img{transform:none}
+.lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:22px;cursor:pointer;transition:background .3s}
+.lb button:hover{background:rgba(255,255,255,.2)}
+.lb .x{top:24px;right:24px}.lb .pv{left:24px;top:50%;transform:translateY(-50%)}.lb .nx{right:24px;top:50%;transform:translateY(-50%)}
+.lb .cnt{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:#a9b6c6;font:700 12px var(--sans);letter-spacing:.2em}
+/* mobile action bar */
+.mbar{display:none}
+@media(max-width:760px){
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:90;gap:8px;padding:8px;border-radius:999px;background:rgba(14,27,44,.92);backdrop-filter:blur(12px);box-shadow:0 20px 40px -10px rgba(14,27,44,.45);transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .mbar.show{transform:none}
+  .mbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:999px;font-weight:800;font-size:14px;color:#fff}
+  .mbar a.pri{background:var(--mint);color:var(--ink)}
+  .mbar svg{width:17px;height:17px}
+}
+/* footer shimmer */
+.f-big em .w>i{background:linear-gradient(100deg,var(--mint) 20%,#fff 40%,var(--mint) 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{from{background-position:120% 0}to{background-position:-130% 0}}
 .reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
 
 /* about */
@@ -158,14 +257,14 @@ section.blk{padding:150px 6vw;position:relative}
 .g-item{margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;background:var(--bg2)}
 .g-item:first-child{aspect-ratio:auto}
 .g-item img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.g-item:hover img{transform:scale(1.08)}
+.g-item:hover img{--gs:1.24}
 .appt-alt{margin-top:32px;display:flex;flex-wrap:wrap;gap:10px}
 .appt-alt .btn{font-size:13px;padding:11px 18px}
 footer .muted{color:#7d8da1;font-size:14px}
 @media(max-width:900px){.facts{grid-template-columns:1fr 1fr}.g-grid{grid-template-columns:1fr 1fr}.g-item:first-child{aspect-ratio:3/4}}
 
 /* treatments */
-.treat{background:var(--ink);color:#fff;border-radius:44px 44px 0 0}
+.treat{background:var(--ink);color:#fff;border-radius:44px}
 .treat .sec-head p{color:#a9b6c6}
 .treat em{color:var(--mint)}
 .cards{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;perspective:1200px}
@@ -190,7 +289,7 @@ footer .muted{color:#7d8da1;font-size:14px}
 @media(max-width:900px){.cards{grid-template-columns:1fr}.card,.card:nth-child(4),.card:nth-child(5){grid-column:auto}}
 
 /* before after */
-.ba{background:var(--ink);color:#fff;padding-top:60px;border-radius:0 0 44px 44px}
+.ba{background:var(--ink);color:#fff;border-radius:44px}
 .ba .sec-head p{color:#a9b6c6}
 .ba em{color:var(--mint)}
 .ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
@@ -244,7 +343,7 @@ footer .muted{color:#7d8da1;font-size:14px}
 @media(max-width:900px){.appt-card{grid-template-columns:1fr;gap:36px}.appt-form{grid-template-columns:1fr}}
 
 /* footer */
-footer{background:var(--ink);color:#fff;padding:120px 6vw 40px;border-top:1px solid rgba(255,255,255,.08)}
+footer{background:var(--ink);color:#fff;padding:120px 6vw 40px;border-radius:44px 44px 0 0}
 .f-big{font-size:clamp(48px,9vw,150px);line-height:.9;letter-spacing:-.05em;font-weight:800}
 .f-big em{color:var(--mint)}
 .f-row{display:grid;grid-template-columns:1.3fr 1.2fr 1fr .8fr;gap:40px;margin-top:80px;padding-top:40px;border-top:1px solid rgba(255,255,255,.1)}
@@ -330,7 +429,7 @@ footer .btn:hover{background:#fff}
   <div class="about-grid">
     <div class="portrait reveal" id="portrait">
       <!-- Kaynak: doktortakvimi.com profil fotoğrafı — yayından önce doktordan orijinal dosya alınıp img/ klasörüne konmalı -->
-      <img class="portrait-img" src="https://s3-eu-west-1.amazonaws.com/doktortakvimi.com/doctor/5fb86a/5fb86af4c832572c4740b778ca4d1f96_large.jpg" alt="Uzm. Dt. Hüseyin İnan">
+      <img class="portrait-img" src="https://s3-eu-west-1.amazonaws.com/doktortakvimi.com/doctor/ca1055/ca1055d2528d9165993653efa5fadd14_large.jpg" alt="Uzm. Dt. Hüseyin İnan">
       <div class="ring"></div><div class="ring r2"></div>
       <div class="badge"><span><b>Uzm. Dt. Hüseyin İnan</b><br><span data-i18n="spec">Ortodonti Uzmanı · Balküp Ortodonti</span></span><span>Bursa</span></div>
     </div>
@@ -370,7 +469,7 @@ footer .btn:hover{background:#fff}
   </div>
   <div class="g-grid">
     <figure class="g-item reveal d0"><img src="https://s3-eu-west-1.amazonaws.com/doktortakvimi.com/doctor/d970eb/d970eb25bbbf86108c1334e047632db3_large.jpg" alt="Uzm. Dt. Hüseyin İnan kliniğinde" loading="lazy"></figure>
-    <figure class="g-item reveal d1"><img src="https://s3-eu-west-1.amazonaws.com/doktortakvimi.com/doctor/ca1055/ca1055d2528d9165993653efa5fadd14_large.jpg" alt="Uzm. Dt. Hüseyin İnan kliniğinde" loading="lazy"></figure>
+    <figure class="g-item reveal d1"><img src="https://s3-eu-west-1.amazonaws.com/doktortakvimi.com/doctor/5fb86a/5fb86af4c832572c4740b778ca4d1f96_large.jpg" alt="Uzm. Dt. Hüseyin İnan kliniğinde" loading="lazy"></figure>
     <figure class="g-item reveal d2"><img src="https://s3-eu-west-1.amazonaws.com/doktortakvimi.com/doctor/9eb031/9eb031d25bed807bd0150a036f351412_large.jpg" alt="Uzm. Dt. Hüseyin İnan kliniğinde" loading="lazy"></figure>
     <figure class="g-item reveal d0"><img src="https://s3-eu-west-1.amazonaws.com/doktortakvimi.com/doctor/d52010/d52010a19f89e447d2d9d6dc961736f0_large.jpg" alt="Uzm. Dt. Hüseyin İnan kliniğinde" loading="lazy"></figure>
   </div>
@@ -405,6 +504,29 @@ footer .btn:hover{background:#fff}
     <div class="chips dark">
       <span class="chip" data-i18n="sv0">Şeffaf Plak Tedavisi (Telsiz Tedavi)</span><span class="chip" data-i18n="sv1">Invisalign Tedavisi</span><span class="chip" data-i18n="sv2">Sabit Ortodontik Tedavi</span><span class="chip" data-i18n="sv3">Diş Teli Tedavisi</span><span class="chip" data-i18n="sv4">Estetik Braketler</span><span class="chip" data-i18n="sv5">Kendinden Kapaklı Braketler (Self-Ligating)</span><span class="chip" data-i18n="sv6">Damon Sistemi ve Kapaklı Braketler</span><span class="chip" data-i18n="sv7">Erken Ortodontik Tedavi</span><span class="chip" data-i18n="sv8">Hareketli Ortodontik Tedavi</span><span class="chip" data-i18n="sv9">Hareketli Damaklık Tedavisi</span><span class="chip" data-i18n="sv10">Çene Darlıkları Tedavisi</span><span class="chip" data-i18n="sv11">Ortognatik Cerrahi (Cerrahi Ortodonti)</span><span class="chip" data-i18n="sv12">Diastema Kapama</span><span class="chip" data-i18n="sv13">Gülüş Tasarımı</span><span class="chip" data-i18n="sv14">Horlama Apareyi</span><span class="chip" data-i18n="sv15">Sporcu Plakları</span><span class="chip" data-i18n="sv16">Lateral Sefalometrik Röntgen</span><span class="chip" data-i18n="sv17">Diş Bakımı</span><span class="chip" data-i18n="sv18">Ağız Bakımı (Diş ve Diş Eti Bakımı)</span>
     </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="blk journey" id="surec">
+  <div class="sec-head">
+    <h2 class="reveal" data-i18n-html="jT">Tedavi süreci<br><em>adım adım.</em></h2>
+    <p class="reveal d1" data-i18n="jP">İlk muayeneden kalıcı gülüşe kadar her aşamada ne olacağını bilirsiniz; sürpriz yok, plan var.</p>
+  </div>
+  <div class="track">
+    <div class="line"><b></b></div>
+    <div class="jstep" data-step="0"><span class="dot">1</span><div class="jc">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-4.3-4.3"/><circle cx="11" cy="11" r="7"/><path d="M8 11h6M11 8v6"/></svg>
+      <h3 data-i18n="j1h">Muayene & kayıt</h3><p data-i18n="j1p">Ağız içi muayene, fotoğraf ve röntgenlerle dişlerin, kapanışın ve çenenin durumu ayrıntılı olarak belirlenir.</p><small data-i18n="j1s">İlk randevu</small></div></div>
+    <div class="jstep" data-step="1"><span class="dot">2</span><div class="jc">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+      <h3 data-i18n="j2h">Size özel plan</h3><p data-i18n="j2p">Bulgular size anlatılır; braket ya da şeffaf plak seçenekleri, tahmini süre ve takip planı birlikte konuşulur.</p><small data-i18n="j2s">Birlikte karar</small></div></div>
+    <div class="jstep" data-step="2"><span class="dot">3</span><div class="jc">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12c2-4 5-6 8-6s6 2 8 6"/><path d="M4 12c2 4 5 6 8 6s6-2 8-6"/><path d="M8 12h8"/></svg>
+      <h3 data-i18n="j3h">Aktif tedavi</h3><p data-i18n="j3p">Düzenli kontrollerle dişler, kontrollü ve hafif kuvvetlerle hedeflenen konumlarına adım adım taşınır.</p><small data-i18n="j3s">Düzenli kontroller</small></div></div>
+    <div class="jstep" data-step="3"><span class="dot">4</span><div class="jc">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+      <h3 data-i18n="j4h">Pekiştirme</h3><p data-i18n="j4p">Tedavi bitince pekiştirme aparatlarıyla (retainer) dişlerin yeni konumu korunur ve sonuç kalıcı hale gelir.</p><small data-i18n="j4s">Kalıcı sonuç</small></div></div>
   </div>
 </section>
 
@@ -475,6 +597,12 @@ footer .btn:hover{background:#fff}
   </div>
 </section>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotoğraf"><button class="x" aria-label="Kapat">✕</button><button class="pv" aria-label="Önceki">‹</button><img alt=""><button class="nx" aria-label="Sonraki">›</button><span class="cnt"></span></div>
+<div class="mbar" id="mbar" role="navigation" aria-label="Hızlı iletişim">
+  <a href="tel:+902242495616"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span data-i18n="mCall">Hemen ara</span></a>
+  <a class="pri" href="#randevu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-i18n="cta">Randevu Al</span></a>
+</div>
+<div id="sprog"></div>
 <footer id="contact">
   <div class="f-big reveal" data-i18n-html="fT">Gülüşünüzü<br><em>birlikte</em> tasarlayalım.</div>
   <a class="btn magnetic" href="#randevu"><span class="dot" style="background:var(--main)"></span><span data-i18n="cta">Randevu Al</span></a>
@@ -516,6 +644,12 @@ const EN = {
   tr5h:"Orthognathic Surgery Orthodontics", tr5p:"Pre- and post-surgical orthodontic care for skeletal jaw discrepancies, carried out together with jaw surgery.",
   baT:"Before &amp; <em>after.</em>", baP:"Drag the line to see the difference. Three common cases.",
   b1h:"Crowding", b1p:"Teeth overlapping because they don't fit the dental arch.", b2h:"Diastema (Gaps)", b2p:"Spaces between teeth that affect aesthetics.", b3h:"Deep Bite", b3p:"Upper front teeth overlapping the lower ones too much.",
+  jT:"Your treatment,<br><em>step by step.</em>", jP:"From the first exam to a lasting smile, you know what happens at every stage — no surprises, just a plan.",
+  j1h:"Exam & records", j1p:"An intra-oral exam, photos and X-rays map the condition of your teeth, bite and jaws in detail.", j1s:"First visit",
+  j2h:"Your personal plan", j2p:"We walk you through the findings and discuss braces or clear aligners, expected duration and follow-up together.", j2s:"Decided together",
+  j3h:"Active treatment", j3p:"With regular check-ups, gentle controlled forces move each tooth step by step into its target position.", j3s:"Regular check-ups",
+  j4h:"Retention", j4p:"Once treatment ends, retainers hold the teeth in their new position so the result lasts.", j4s:"Lasting result",
+  mCall:"Call now",
   baNote:"* Illustrative 3D renders. Real patient photos can be added with the patient's written consent.",
   fT:"Let's design<br>your smile <em>together.</em>", fA:"Address", fC:"Contact", fCp:"Phone and email to be added", fM:"Map", fMp:"Get directions →",
   fD:"Information on this site is for general guidance; diagnosis and treatment require an examination.",
@@ -548,12 +682,108 @@ function setLang(l){
   document.querySelectorAll('[data-i18n-html]').forEach(el=>{const v=d[el.dataset.i18nHtml]; if(v) el.innerHTML=v;});
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
   try{localStorage.setItem('lang',l)}catch(e){}
+  if(window.splitHeads) splitHeads();
+  if(window.refreshMore) refreshMore();
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 try{ if(localStorage.getItem('lang')==='en') setLang('en'); }catch(e){}
 
+/* ---------- word-by-word headings ---------- */
+const SPLIT_SEL='.sec-head h2, .appt-l h2, .f-big';
+function splitEl(el){
+  let k=0;
+  const walk=node=>{
+    [...node.childNodes].forEach(n=>{
+      if(n.nodeType===3){
+        const parts=n.textContent.split(/(\s+)/); const frag=document.createDocumentFragment();
+        parts.forEach(t=>{ if(!t) return; if(/^\s+$/.test(t)){frag.appendChild(document.createTextNode(' '));return;}
+          const w=document.createElement('span'); w.className='w'; const i=document.createElement('i'); i.textContent=t; i.style.setProperty('--k',k++); w.appendChild(i); frag.appendChild(w); });
+        n.replaceWith(frag);
+      } else if(n.nodeType===1 && n.tagName!=='BR' && !n.classList.contains('w')) walk(n);
+    });
+  };
+  walk(el); el.classList.add('split');
+}
+const splitIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');splitIO.unobserve(e.target)}}),{threshold:.25});
+window.splitHeads=()=>document.querySelectorAll(SPLIT_SEL).forEach(el=>{ if(!el.querySelector('.w')) splitEl(el); if(!el.classList.contains('in')) splitIO.observe(el); });
+splitHeads();
+
+/* ---------- chips: stagger + show more ---------- */
+function moreLabel(btn){ const en=document.documentElement.lang==='en', n=btn._hidden;
+  btn.querySelector('span').textContent = btn.classList.contains('open') ? (en?'Show less':'Daha az göster') : (en?`Show all (+${n})`:`Tümünü göster (+${n})`); }
+document.querySelectorAll('.chips').forEach(c=>{
+  const chips=[...c.children]; chips.forEach((ch,i)=>ch.style.setProperty('--i',Math.min(i,14)));
+  if(chips.length>12){
+    c.classList.add('collapsed');
+    const b=document.createElement('button'); b.type='button'; b.className='more-btn'; b._hidden=chips.length-10;
+    b.innerHTML='<span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>';
+    b.onclick=()=>{ c.classList.toggle('collapsed'); b.classList.toggle('open'); chips.forEach((ch,i)=>ch.style.setProperty('--i',i<10?0:i-10)); moreLabel(b); };
+    c.after(b); moreLabel(b);
+  }
+});
+window.refreshMore=()=>document.querySelectorAll('.more-btn').forEach(moreLabel);
+
+/* ---------- treatment journey: line fills with scroll ---------- */
+{ const sec=document.getElementById('surec'), track=sec&&sec.querySelector('.track'), steps=track?[...track.querySelectorAll('.jstep')]:[];
+  const upd=()=>{ if(!track) return; const r=track.getBoundingClientRect(), vh=innerHeight;
+    const jp=Math.max(0,Math.min(1,(vh*.8-r.top)/(r.height*.9+vh*.35)));
+    track.style.setProperty('--jp',jp.toFixed(3));
+    steps.forEach((s,i)=>s.classList.toggle('on',jp>=i/steps.length+.02)); };
+  addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd(); }
+
+/* ---------- gallery lightbox ---------- */
+{ const lb=document.getElementById('lb'), im=lb.querySelector('img'), cnt=lb.querySelector('.cnt');
+  const srcs=[...document.querySelectorAll('.g-item img')]; let cur=0;
+  const show=i=>{ cur=(i+srcs.length)%srcs.length; im.src=srcs[cur].src; im.alt=srcs[cur].alt; cnt.textContent=(cur+1)+' / '+srcs.length; };
+  const open=i=>{ show(i); lb.classList.add('open'); document.body.style.overflow='hidden'; };
+  const close=()=>{ lb.classList.remove('open'); document.body.style.overflow=''; };
+  srcs.forEach((s,i)=>s.closest('.g-item').addEventListener('click',()=>open(i)));
+  lb.querySelector('.x').onclick=close; lb.querySelector('.pv').onclick=e=>{e.stopPropagation();show(cur-1)}; lb.querySelector('.nx').onclick=e=>{e.stopPropagation();show(cur+1)};
+  lb.addEventListener('click',e=>{if(e.target===lb)close()});
+  addEventListener('keydown',e=>{ if(!lb.classList.contains('open'))return; if(e.key==='Escape')close(); if(e.key==='ArrowLeft')show(cur-1); if(e.key==='ArrowRight')show(cur+1); });
+  let sx=0; lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true}); lb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>50) show(cur+(dx<0?1:-1));}); }
+
+/* ---------- scroll progress, panel morph, photo parallax ---------- */
+{ const bar=document.getElementById('sprog');
+  const panels=[...document.querySelectorAll('.treat,.ba,footer')]; panels.forEach(p=>p.classList.add('morph'));
+  const para=[...document.querySelectorAll('.g-item,.portrait')];
+  let ticking=false;
+  const frame=()=>{ ticking=false; const vh=innerHeight, max=document.documentElement.scrollHeight-vh;
+    bar.style.transform='scaleX('+(max>0?scrollY/max:0).toFixed(4)+')';
+    const narrow=innerWidth<760;
+    panels.forEach(p=>{ const r=p.getBoundingClientRect(); if(r.top>vh||r.bottom<0) return;
+      const t=Math.max(0,Math.min(1,(vh-r.top)/(vh*.85))), e=1-Math.pow(1-t,3), ins=(1-e)*(narrow?3:6);
+      p.style.clipPath='inset(0 '+ins.toFixed(2)+'vw round '+(p.tagName==='FOOTER'?'44px 44px 0 0':'44px')+')'; });
+    para.forEach(el=>{ const r=el.getBoundingClientRect(); if(r.bottom<-200||r.top>vh+200) return;
+      const c=(r.top+r.height/2-vh/2)/vh; el.style.setProperty('--py',(c*-38).toFixed(1)+'px'); });
+  };
+  addEventListener('scroll',()=>{ if(!ticking){ticking=true;requestAnimationFrame(frame);} },{passive:true});
+  addEventListener('resize',frame); frame(); }
+
+/* gallery curtain: clipped items never "intersect", so watch the grid instead */
+{ const gg=document.querySelector(".g-grid"); if(gg){ const o=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ gg.querySelectorAll(".g-item").forEach(g=>g.classList.add("in")); o.disconnect(); } },{threshold:.2}); o.observe(gg); } }
+
+/* ---------- button ripple ---------- */
+document.addEventListener('pointerdown',e=>{ const b=e.target.closest('.btn'); if(!b) return;
+  const r=b.getBoundingClientRect(), s=Math.max(r.width,r.height)*2.2, sp=document.createElement('span');
+  sp.className='rip'; sp.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';
+  b.appendChild(sp); setTimeout(()=>sp.remove(),750); });
+
+/* ---------- mobile action bar ---------- */
+{ const mb=document.getElementById('mbar'), appt=document.getElementById('randevu'); let apptVis=false;
+  new IntersectionObserver(es=>{apptVis=es[0].isIntersecting; tog();},{threshold:.1}).observe(appt);
+  const tog=()=>mb.classList.toggle('show', scrollY>innerHeight*.6 && !apptVis);
+  addEventListener('scroll',tog,{passive:true}); tog(); }
+
 /* ---------- FAQ: one open at a time ---------- */
-document.querySelectorAll('.faq-list details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.faq-list details').forEach(o=>{if(o!==d)o.open=false})}));
+{ const EASE='cubic-bezier(.2,.8,.2,1)';
+  const run=(d,from,to,done)=>{ d.style.overflow='hidden'; d._a=d.animate({height:[from+'px',to+'px']},{duration:480,easing:EASE}); d._a.onfinish=d._a.oncancel=()=>{d._a=null;d.style.overflow='';done&&done();}; };
+  const expand=d=>{ const a=d.offsetHeight; d.open=true; run(d,a,d.offsetHeight); };
+  const collapse=d=>{ const a=d.offsetHeight; d.open=false; const b=d.offsetHeight; d.open=true; run(d,a,b,()=>{d.open=false;}); };
+  document.querySelectorAll('.faq-list details').forEach(d=>d.querySelector('summary').addEventListener('click',e=>{
+    e.preventDefault(); if(d._a) return;
+    if(d.open) collapse(d); else { document.querySelectorAll('.faq-list details').forEach(o=>{if(o!==d&&o.open&&!o._a)collapse(o)}); expand(d); }
+  })); }
 
 /* ---------- appointment form ---------- */
 const form=document.getElementById('apptForm'), formMsg=document.getElementById('formMsg');
