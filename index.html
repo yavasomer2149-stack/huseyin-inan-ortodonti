@@ -107,13 +107,18 @@ section.blk{padding:150px 6vw;position:relative}
 .sec-head p{max-width:380px;color:var(--ink2);line-height:1.65}
 .reveal{opacity:0;transform:translateY(50px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
+/* page-wide 3D world */
+#world{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none;opacity:0}
+section.blk,footer{will-change:transform}
+.tilt3d{transform-style:preserve-3d;will-change:transform}
+.tilt3d.tilting{transition:transform .15s ease-out!important}
 /* scroll progress */
 #sprog{position:fixed;top:0;left:0;height:3px;width:100%;z-index:200;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--mint),var(--main));box-shadow:0 0 12px rgba(15,163,177,.5);pointer-events:none}
 /* panels expand from inset to full width as they scroll in */
 .morph{will-change:clip-path}
 /* cards flip up into place */
 .card.reveal{transition:opacity 1s,transform 1.3s cubic-bezier(.16,.84,.24,1),border-color .4s}
-.card.reveal:not(.in){transform:perspective(1100px) rotateX(24deg) translateY(90px) scale(.95)}
+.card.reveal:not(.in){transform:perspective(1100px) rotateX(6deg) translateY(45px) scale(.98)}
 .card.tilting .card-img img{transform:scale(1.16) translate(calc((50% - var(--mx,50%)) * .08),calc((50% - var(--my,50%)) * .08));transition:transform .3s ease-out,filter .6s}
 .card::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(126,232,198,.16),transparent 45%);opacity:0;transition:opacity .4s}
 .card:hover::before{opacity:1}
@@ -602,6 +607,7 @@ footer .btn:hover{background:#fff}
   <a href="tel:+902242495616"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span data-i18n="mCall">Hemen ara</span></a>
   <a class="pri" href="#randevu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-i18n="cta">Randevu Al</span></a>
 </div>
+<canvas id="world" aria-hidden="true"></canvas>
 <div id="sprog"></div>
 <footer id="contact">
   <div class="f-big reveal" data-i18n-html="fT">Gülüşünüzü<br><em>birlikte</em> tasarlayalım.</div>
@@ -763,6 +769,35 @@ window.refreshMore=()=>document.querySelectorAll('.more-btn').forEach(moreLabel)
 /* gallery curtain: clipped items never "intersect", so watch the grid instead */
 { const gg=document.querySelector(".g-grid"); if(gg){ const o=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ gg.querySelectorAll(".g-item").forEach(g=>g.classList.add("in")); o.disconnect(); } },{threshold:.2}); o.observe(gg); } }
 
+/* ---------- 3D section entrance + scroll-velocity bend ---------- */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const secs=[...document.querySelectorAll('section.blk, footer')]; let ly=scrollY, v=0;
+  const loop=()=>{ requestAnimationFrame(loop);
+    const vh=innerHeight, y=scrollY, narrow=innerWidth<760; v+=((y-ly)-v)*.18; ly=y;
+    const sk=0;
+    for(const s of secs){
+      const r=s.getBoundingClientRect();
+      if(r.bottom<-80||r.top>vh+80){ continue; }
+      const t=Math.max(0,Math.min(1,(vh-r.top)/(vh*.8))), e=1-Math.pow(1-t,3);
+      if(e>.999&&Math.abs(sk)<.03){ if(s.style.transform){ s.style.transform=''; } continue; }
+      const oy=Math.max(0,Math.min(r.height,vh-r.top));
+      s.style.transformOrigin='50% '+oy.toFixed(0)+'px';
+      s.style.transform='perspective(1600px) translateZ('+((1-e)*(narrow?-20:-50)).toFixed(1)+'px) rotateX('+((1-e)*(narrow?3:5)).toFixed(2)+'deg) skewY('+sk.toFixed(2)+'deg)';
+    }
+  };
+  loop();
+}
+
+/* ---------- 3D hover tilt on more elements ---------- */
+if(matchMedia('(hover:hover)').matches){
+  [['.g-item',3],['.jc',3],['.facts div',4],['.tl',2],['.appt-card',.8],['.rating',4]].forEach(([sel,max])=>document.querySelectorAll(sel).forEach(el=>{
+    el.classList.add('tilt3d');
+    el.addEventListener('mousemove',e=>{ const r=el.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      el.classList.add('tilting'); el.style.transform='perspective(900px) rotateY('+(x*max*2).toFixed(2)+'deg) rotateX('+(-y*max*2).toFixed(2)+'deg) translateZ(3px)'; });
+    el.addEventListener('mouseleave',()=>{ el.style.transform=''; setTimeout(()=>el.classList.remove('tilting'),300); });
+  }));
+}
+
 /* ---------- button ripple ---------- */
 document.addEventListener('pointerdown',e=>{ const b=e.target.closest('.btn'); if(!b) return;
   const r=b.getBoundingClientRect(), s=Math.max(r.width,r.height)*2.2, sp=document.createElement('span');
@@ -824,7 +859,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 /* ---------- 3D tilt cards ---------- */
 document.querySelectorAll('.card').forEach(c=>{
   c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-    c.style.transform=`rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*14}deg)`;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');});
+    c.style.transform=`rotateY(${(x-.5)*6}deg) rotateX(${(.5-y)*6}deg)`;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');});
   c.addEventListener('mouseenter',()=>c.classList.add('tilting'));
   c.addEventListener('mouseleave',()=>{c.style.transform='';setTimeout(()=>c.classList.remove('tilting'),200);});
 });
@@ -1198,7 +1233,7 @@ function tick(){
   bar.style.width=(p*100)+'%'; hint.style.opacity=p>.03?0:1;
   modeEl.classList.toggle('show',p>.13&&p<.8);
 
-  renderer.render(scene,camera);
+  if(hero.getBoundingClientRect().bottom>-50) renderer.render(scene,camera);
   requestAnimationFrame(tick);
 }
 tick();
@@ -1236,6 +1271,74 @@ function renderCases(){
   pm.dispose(); r2.dispose(); r2.forceContextLoss();
 }
 setTimeout(()=>{try{renderCases();}catch(e){console.warn('before/after 3D render skipped',e);}},600);
+
+/* ===== page-wide 3D world: floating teeth, brackets, aligners ===== */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const wc=document.getElementById('world');
+  const wr=new THREE.WebGLRenderer({canvas:wc,antialias:true,alpha:true});
+  wr.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  wr.toneMapping=THREE.ACESFilmicToneMapping; wr.toneMappingExposure=1.05;
+  const ws=new THREE.Scene(), wpm=new THREE.PMREMGenerator(wr);
+  ws.environment=wpm.fromScene(new RoomEnvironment(),0.04).texture;
+  const l1=new THREE.DirectionalLight(0xffffff,2.2); l1.position.set(3,5,8); ws.add(l1);
+  const l2=new THREE.DirectionalLight(0x7EE8C6,1.6); l2.position.set(-6,2,-4); ws.add(l2);
+  const l3=new THREE.DirectionalLight(0x9fdcff,1.2); l3.position.set(6,-3,-2); ws.add(l3);
+  ws.add(new THREE.HemisphereLight(0xffffff,0xcfe9ee,.6));
+  const wcam=new THREE.PerspectiveCamera(35,1,.1,60); wcam.position.set(0,0,10);
+
+  const mMetal=new THREE.MeshStandardMaterial({color:0xeef3f6,metalness:.92,roughness:.16});
+  const mShell=new THREE.MeshPhysicalMaterial({color:0xd9fbff,roughness:.05,clearcoat:1,clearcoatRoughness:.05,transparent:true,opacity:.4,depthWrite:false,side:THREE.DoubleSide});
+  const mTeal=new THREE.MeshStandardMaterial({color:0x0FA3B1,emissive:0x0FA3B1,emissiveIntensity:.35,metalness:.35,roughness:.28});
+  const mMint=new THREE.MeshStandardMaterial({color:0x7EE8C6,emissive:0x7EE8C6,emissiveIntensity:.45,roughness:.22});
+  const ringGeo=new THREE.TorusGeometry(.5,.08,24,72), ballGeo=new THREE.SphereGeometry(.18,32,16),
+        arcGeo=new THREE.TorusGeometry(1.1,.03,10,100,Math.PI*1.15), knotGeo=new THREE.TorusKnotGeometry(.35,.09,120,16);
+
+  let sd=97; const R=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
+  const items=[], N=innerWidth<760?6:12;
+  for(let i=0;i<N;i++){
+    const kind=i%7; let m;
+    if(kind<=1){ m=new THREE.Mesh(GEO_UP[Math.floor(R()*4)],toothMat); m.scale.setScalar(.55+R()*.5); }
+    else if(kind===2){ m=new THREE.Mesh(BRACKET_GEO,mMetal); m.scale.setScalar(2.4+R()*1.4); }
+    else if(kind===3){ m=new THREE.Mesh(GEO_UP[Math.floor(R()*3)],mShell); m.scale.setScalar(.75+R()*.45); m.renderOrder=2; }
+    else if(kind===4){ m=new THREE.Mesh(R()<.5?ringGeo:arcGeo,R()<.5?mTeal:mMetal); m.scale.setScalar(.6+R()*.6); }
+    else if(kind===5){ m=new THREE.Mesh(knotGeo,R()<.5?mMint:mTeal); m.scale.setScalar(.7+R()*.5); }
+    else { m=new THREE.Mesh(ballGeo,mMint); m.scale.setScalar(.6+R()*1.1); }
+    const center=R()<.16, side=R()<.5?-1:1;
+    const it={m, fx:center?(R()*2-1)*.25:side*(.78+R()*.32), z:center?-11+R()*4:-7+R()*6.5, base:R(), f:.35+R()*.95,
+      spin:new THREE.Vector3(R()-.5,R()-.5,R()-.5).multiplyScalar(2), bob:R()*6, s0:m.scale.x};
+    m.rotation.set(R()*6,R()*6,R()*6); items.push(it); ws.add(m);
+  }
+
+  const wsize=()=>{ wr.setSize(innerWidth,innerHeight,false); wcam.aspect=innerWidth/innerHeight; wcam.updateProjectionMatrix(); };
+  addEventListener('resize',wsize); wsize();
+  let lastS=scrollY, vel=0, boost=0, wmx=0, wmy=0, lastT=performance.now(), dim=1; const apptEl=document.getElementById('randevu');
+  const tanH=Math.tan(THREE.MathUtils.degToRad(wcam.fov/2));
+  const wtick=()=>{
+    requestAnimationFrame(wtick);
+    const now=performance.now(), dt=Math.min(.05,(now-lastT)/1000); lastT=now;
+    const vh=innerHeight, s=scrollY, start=hero.offsetHeight-vh*1.25;
+    const vis=Math.max(0,Math.min(1,(s-start)/(vh*.6)));
+    const ar=apptEl.getBoundingClientRect(); dim+=(((ar.top<vh*.55&&ar.bottom>vh*.45)?.22:1)-dim)*.08;
+    wc.style.opacity=(vis*dim*.5).toFixed(3);
+    vel+=((s-lastS)-vel)*.15; lastS=s;
+    if(vis<=0) return;
+    boost+=(Math.min(.6,Math.abs(vel)*.006)-boost)*.04;
+    wmx+=(mxn-wmx)*.05; wmy+=(myn-wmy)*.05;
+    const t=now/1000, span=vh*2;
+    for(const it of items){
+      const d=10-it.z, halfH=tanH*d, halfW=halfH*wcam.aspect, upp=2*halfH/vh;
+      const sy=(((it.base*span - s*it.f*.7)%span)+span)%span - (span-vh)/2;
+      const y=-(sy-vh/2)*upp + Math.sin(t*.4+it.bob)*.08;
+      it.m.position.set(it.fx*halfW + Math.cos(t*.45+it.bob)*.15 + wmx*(1.2-d*.04), y - wmy*.3, it.z);
+      const k=(.15+boost)*dt;
+      it.m.rotation.x+=it.spin.x*k; it.m.rotation.y+=it.spin.y*k; it.m.rotation.z+=it.spin.z*k;
+      it.m.scale.setScalar(it.s0*.55);
+    }
+    wcam.position.x=wmx*.5; wcam.position.y=-wmy*.35; wcam.lookAt(0,0,-2);
+    wr.render(ws,wcam);
+  };
+  wtick();
+}
 </script>
 </body>
 </html>
